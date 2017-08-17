@@ -1,4 +1,4 @@
-This page provides answers for common questions related to modelling YANG in a NMDA compliant way.
+This page provides answers for common questions related to modelling YANG in an NMDA compliant way.
 
 <a name="Q1"></a>
 ### Q 1. Do all top level containers in a NMDA compliant module have to be "config true" containers?
