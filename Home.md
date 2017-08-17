@@ -1,10 +1,10 @@
 # NETMOD FAQ
 
-## How to foo?
+## YANG related FAQs:
+## NETCONF related FAQs:
+## NETMOD related FAQs:
+## NMDA related FAQs:
+### [FAQ related to structuring models to the NMDA style](https://github.com/netmod-wg/FAQ/wiki/NMDA-Existing-Model-Migration-FAQ)
+### [FAQ related to migrating existing model to the NMDA style](https://github.com/netmod-wg/FAQ/wiki/NMDA-Existing-Model-Migration-FAQ)
 
-To do foo, ...
-
-## How to bar?
-
-To do bar, ...
 
