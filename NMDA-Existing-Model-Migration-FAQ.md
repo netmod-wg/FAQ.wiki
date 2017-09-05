@@ -1,5 +1,14 @@
 This page provides answers for common questions related to migrating existing models to NMDA style models.
 
+# Table of Contents
+1. [When is it necessary to wait for updated versions of non-NMDA style published model before updating an augmenting model to conform to NMDA?](#Q1)
+2. [If we have an non-NMDA draft in progress then is it OK to publish the non NMDA model followed by an NMDA version?](#Q2)
+3. [Which YANG modules already specified need to be updated to be NMDA compliant?](#Q3)
+4. [What happens to the old config false "-state" tree in a published YANG module when a NMDA compatible revision is produced?](#Q4)
+
+
+# Questions
+
 <a name="Q1"></a>
 ### Q 1. When is it necessary to wait for updated versions of non-NMDA style published models (e.g. [ietf-interfaces.yang](https://tools.ietf.org/html/rfc7223)) before updating an augmenting model to conform to NMDA?
 It is only necessary to wait if the augmenting model needs to augment a container in the state tree that has no direct equivalent in the config tree.  This is perhaps best illustrated through two examples:
@@ -29,4 +38,12 @@ Instead, if the model is still in draft form it should be immediately updated to
  |[ietf-system@2014-08-06.yang](https://github.com/YangModels/yang/blob/master/standard/ietf/RFC/ietf-system@2014-08-06.yang) | [7317](https://tools.ietf.org/html/rfc7317) | tbd, requried for IEEE modules | tbd |
  |[ietf-yang-library@2016-06-21.yang](https://github.com/YangModels/yang/blob/master/standard/ietf/RFC/ietf-yang-library@2016-06-21.yang) | [7895](https://tools.ietf.org/html/rfc7895) | WG adopted bis [draft-ietf-netconf-rfc7895bis](https://datatracker.ietf.org/doc/draft-ietf-netconf-rfc7895bis/) | Contained in bis document |
  
+<a name="Q4"></a>
+### Q 4. What happens to the old config false "-state" tree in a published YANG module when a NMDA compatible revision is produced?
+
+The specific YANG rules for updating existing modules are specified in [RFC 7950 section 11](https://tools.ietf.org/html/rfc7950#page-176).  These rules apply for any YANG module that has been published (i.e. is within an RFC or other published standard).
+
+Hence in the NMDA compatible module, all nodes in the any existing "-state" tree should be explicitly marked as "deprecated".  In a future revision, the deprecated nodes could be marked as "obsolete".  Perhaps they could be removed entirely in a future revision, but this would require a change to the module update rules currently specified in RFC 7950.
+
+To help ensure that the module doesn't become cluttered, the deprecated definitions could be moved to a separate sub-module - this is a completely backwards compatible change.
 
