@@ -7,6 +7,7 @@ This page provides answers for common questions related to implementing NMDA.
 5. [Does a server have to expose \<operational\> to be NMDA compliant?](#Q5)
 6. [Can an NMDA compliant device only support configuration and no operational state?](#Q6)
 7. [Can an NMDA compliant device only support operational state and not be configurable?](#Q7)
+8. [What if the device cannot provided an applied configuration value?](#Q8)
 
 
 # Questions
@@ -52,3 +53,10 @@ However, this also means that the client has no way of seeing what configuration
 <a name="Q7"></a>
 ### Q 7. Can an NMDA compliant device only support operational state and not be configurable?
 Yes.  An NMDA compliant server could support \<operational\> but via YANG library indicate that YANG modules are only supported in \operational\> and are not supported in \<running\>.
+
+<a name="Q8"></a>
+8. [What if the device cannot provided an applied configuration value?](#Q8)
+The new YANG library allows for per-datastore deviations to be specified, and hence if the applied configuration value or operational state for a given data node cannot be accurately reported then this can be handled via an appropriate deviation listed in YANG library.
+
+This allows devices to make a phased migration towards supporting accurate applied configuration and operational state. 
+ The goal is that accurate applied configuration values are reported for all configuration.
