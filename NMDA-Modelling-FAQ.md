@@ -1,5 +1,13 @@
 This page provides answers for common questions related to modelling YANG in an NMDA compliant way.
 
+# Table of Contents
+1. [Do all top level containers in a NMDA compliant module have to be "config true" containers?](#Q1)
+2. [Is an new NMDA compliant module allowed to have a top level "-state" container?](#Q2)
+3. [When should a transitional "foo-state" module be generate for NMDA compliant module "foo"?](#Q3)
+4. [How do I generate the transitional "foo-state" module for NMDA compliant module "foo"?](#Q4)
+
+# Questions
+
 <a name="Q1"></a>
 ### Q 1. Do all top level containers in a NMDA compliant module have to be "config true" containers?
 No.  If all of the descendant content in a container is currently only operational state data then the entire container hierarchy can be config false.
@@ -9,7 +17,19 @@ However, the names of the structural elements (containers, lists, etc) SHOULD be
 
 <a name="Q2"></a>
 ### Q 2. Is an new NMDA compliant module allowed to have a top level "-state" container?
-No, there must be no top level container with a name that ends with "-state", or their name indicates that they only hold state nodes.  This answer still applies even if a container only holds operational state information.  Also see [[Question 1|Q1]]
+No, there should be no top level container with a name that ends with "-state", or their name indicates that they only hold state nodes.  This answer still applies even if a container only holds operational state information.  Also see [[Question 1|Q1]]
+
+Top level containers shouldn't be called "-state" because either:
+1. they already contain config nodes, in which case they are misnamed, or
+2. they might be revised to contain config nodes in the future, in which case they would end up being misnamed.
+
+The suffix "-state" doesn't generally provide any useful extra information.
+
+Lower down the schema tree, using "state" or  "*-state" is OK if it can be known that the leaf/container will **always** only contain state and **never** potentially hold configurable nodes in future.  Hence it is necessary to be very careful here.
+
+For example, If someone designed a new routing protocol, then for version 1 there might be no explicit neighbor configuration, and hence all of the neighbor information might be put into a container call *neighbor-state*.  However, if a version 2 of that protocol (or vendor extensions) wants to add some per neighbor configuration then the original *neighobr-state* container name would make it problematic to add new configuration nodes below it.   In general, avoiding "-state" in the name of containers seems to be good common sense. 
+
+A similar argument applies to using "config" or "-config" in the name of containers, and they should also be avoided if possible.
 
 
 <a name="Q3"></a>
