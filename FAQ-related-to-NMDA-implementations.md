@@ -66,9 +66,9 @@ This allows devices to make a phased migration towards supporting accurate appli
 Both the existing NETCONF and YANG RFCs, and the NMDA architecture are silent on this, and do not prohibit a device from directly modifying \<running\> not by a client.
 
 There are reasons why allowing the device to modify \<running\> is undesirable:
-* It means that there is no 'single source of truth' for the \<running\> datastore.  Rather than the client being in control of its contents, it is partially manipulated by the device.
-* It requires additional work on clients to track changes to \<running\>, and to learn of any modifications produced by the system.
-* The \<intended\> and \<operational\> datastores may provide an alternative, cleaner, long term solution to modifying \<running\>.  E.g. a device could potentially learn of system assigned identifiers from either of these datastores, which a client would be likely to be monitoring anyway to ensure that the configuration has been correctly applied.
+* It means that there is no 'single source of truth' for the contents of the \<running\> datastore.  Rather than the client being entirely in control of its contents, it is partially manipulated by the device.
+* It requires additional work on clients to track indirect changes made to \<running\>, and to learn of any modifications produced by the system.
+* The \<intended\> and \<operational\> datastores may provide an better long term solution to modifying \<running\>.  E.g. a device could potentially learn of system assigned identifiers from either of these datastores, which a client would be likely to be monitoring anyway to ensure that the configuration has been correctly applied.
 
 However, it is equally acknowledged that some existing devices do modify the contents of the \<running\> datastore (e.g. to assign a UUID to a user, that needs to be persisted), and nothing in the NETCONF YANG architecture disallows this.
 
