@@ -8,7 +8,7 @@ This page provides answers for common questions related to implementing NMDA.
 6. [Can an NMDA compliant device only support configuration and no operational state?](#Q6)
 7. [Can an NMDA compliant device only support operational state and not be configurable?](#Q7)
 8. [What if the device cannot provided an applied configuration value?](#Q8)
-
+9. [Are devices allowed to modify the contents of \<running\>?](#Q9)
 
 # Questions
 <a name="Q1"></a>
@@ -55,8 +55,20 @@ However, this also means that the client has no way of seeing what configuration
 Yes.  An NMDA compliant server could support \<operational\> but via YANG library indicate that YANG modules are only supported in \operational\> and are not supported in \<running\>.
 
 <a name="Q8"></a>
-8. [What if the device cannot provided an applied configuration value?](#Q8)
+### Q 8. What if the device cannot provided an applied configuration value?
 The new YANG library allows for per-datastore deviations to be specified, and hence if the applied configuration value or operational state for a given data node cannot be accurately reported then this can be handled via an appropriate deviation listed in YANG library.
 
 This allows devices to make a phased migration towards supporting accurate applied configuration and operational state. 
  The goal is that accurate applied configuration values are reported for all configuration.
+
+<a name="Q9"></a>
+### Q 9. Are devices allowed to modify the contents of \<running\>?
+Both the existing NETCONF and YANG RFCs, and the NMDA architecture are silent on this, and do not prohibit a device from directly modifying \<running\> not by a client.
+
+There are reasons why allowing the device to modify \<running\> is undesirable:
+* It means that there is no 'single source of truth' for the \<running\> datastore.  Rather than the client being in control of its contents, it is partially manipulated by the device.
+* It requires additional work on clients to track changes to \<running\>, and to learn of any modifications produced by the system.
+* The \<intended\> and \<operational\> datastores may provide an alternative, cleaner, long term solution to modifying \<running\>.  E.g. a device could potentially learn of system assigned identifiers from either of these datastores, which a client would be likely to be monitoring anyway to ensure that the configuration has been correctly applied.
+
+However, it is equally acknowledged that some existing devices do modify the contents of the \<running\> datastore (e.g. to assign a UUID to a user, that needs to be persisted), and nothing in the NETCONF YANG architecture disallows this.
+
