@@ -23,6 +23,7 @@
 6. [Can an NMDA compliant device only support configuration and no operational state?](FAQ-related-to-NMDA-implementations#Q6)
 7. [Can an NMDA compliant device only support operational state and not be configurable?](FAQ-related-to-NMDA-implementations#Q7)
 8. [What if the device cannot provided an applied configuration value?](FAQ-related-to-NMDA-implementations#Q8)
+9. [Are devices allowed to modify the contents of \<running\>?](FAQ-related-to-NMDA-implementations#Q9)
 
 ***
 ## Questions related to YANG in general:
